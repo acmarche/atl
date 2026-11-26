@@ -44,6 +44,8 @@ final class FactureRepository extends ServiceEntityRepository
         return $this->getQBl()
             ->andWhere('facture.tuteur = :tuteur')
             ->setParameter('tuteur', $tuteur)
+            ->orderBy('facture.factureLe', 'DESC')
+            ->addOrderBy('facture.id', 'DESC')
             ->getQuery()->getResult();
     }
 
