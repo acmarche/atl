@@ -33,7 +33,9 @@ final class FactureRepository extends ServiceEntityRepository
             ->leftJoin('facture.factureReductions', 'factureReductions', 'WITH')
             ->leftJoin('facture.factureComplements', 'factureComplements', 'WITH')
             ->leftJoin('facture.facturePresences', 'facturePresences', 'WITH')
-            ->addSelect('tuteur', 'factureReductions', 'factureComplements', 'facturePresences');
+            ->addSelect('tuteur', 'factureReductions', 'factureComplements', 'facturePresences')
+            ->orderBy('facture.factureLe', 'DESC')
+            ->addOrderBy('facture.id', 'DESC');
     }
 
     /**
@@ -44,8 +46,6 @@ final class FactureRepository extends ServiceEntityRepository
         return $this->getQBl()
             ->andWhere('facture.tuteur = :tuteur')
             ->setParameter('tuteur', $tuteur)
-            ->orderBy('facture.factureLe', 'DESC')
-            ->addOrderBy('facture.id', 'DESC')
             ->getQuery()->getResult();
     }
 
