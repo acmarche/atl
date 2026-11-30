@@ -3,9 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 
-rm -fr var/cache/prod
-rm -fr var/cache/dev
-rm -fr var/cache/rss
+rm -fr var/cache/*
 rm -fr var/log/*
 
 #./permissions.sh "$@"
