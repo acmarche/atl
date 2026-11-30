@@ -99,7 +99,6 @@ final class FactureSearchType extends AbstractType
                 DateWidgetType::class,
                 [
                     'required' => false,
-                    'help' => 'Date de paiement',
                 ]
             );
     }
